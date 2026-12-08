@@ -86,6 +86,7 @@ printf '%s\n' "$DISPLAY" >"$display_temp"
 mv -f -- "$display_temp" "$display_file"
 
 printf 'Starting MW4 on %s with %s\n' "$DISPLAY" "$(cat /opt/proton/version)"
+cd "$game/sp26"
 bash "$game/mw4-launch" env \
     STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM_COMPAT_CLIENT_INSTALL_PATH" \
     STEAM_COMPAT_DATA_PATH="$STEAM_COMPAT_DATA_PATH" \
