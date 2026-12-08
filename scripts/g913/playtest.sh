@@ -116,6 +116,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
+launch_epoch=$(ssh g913 date +%s)
+[[ $launch_epoch =~ ^[0-9]+$ ]]
 launch_json=$(python3 tools/playtest/launch.py launch 1920x1080x60)
 session_started=true
 IFS=$'\t' read -r launch_host launch_url launch_width launch_height launch_fps launch_key launch_key_id launch_pairing < <(
@@ -203,8 +205,11 @@ wait "$client_pid"
 client_pid=
 
 ssh g913 "~/bin/g913-sudo.sh \"k3s kubectl logs -n house '$pod' -c mw4\"" >"$artifacts/runtime.log"
+ssh g913 "~/bin/g913-sudo.sh \"k3s kubectl exec -n house '$pod' -c mw4 -- cat /home/mw4/state/cod-mw4-linux/mw4-launch.log\"" >"$artifacts/mw4-launch.log"
+log_mtime=$(ssh g913 "~/bin/g913-sudo.sh \"k3s kubectl exec -n house '$pod' -c mw4 -- stat -c %Y /home/mw4/state/cod-mw4-linux/mw4-launch.log\"")
+[[ $log_mtime =~ ^[0-9]+$ && $log_mtime -ge $launch_epoch ]]
 grep -Eq 'received video=[1-9][0-9]* audio=[1-9][0-9]*' "$artifacts/client.log"
-grep -q 'codpatch: ready' "$artifacts/runtime.log"
+grep -q 'codpatch: ready' "$artifacts/mw4-launch.log"
 python3 tools/playtest/compare_frames.py "$artifacts/post-warmup.ppm" "$artifacts/post-input.ppm"
 owned_session_delete
 printf 'MW4 transport/server-render smoke passed; decoded Moonlight gameplay still requires native-client inspection.\nArtifacts: %s\n' "$artifacts"
