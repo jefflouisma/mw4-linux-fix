@@ -293,7 +293,7 @@ scripts, and writes `dist/mw4-linux-fix-<version>.zip`. Note changes in
 
 ### Fenrir and Moonlight
 
-`deploy/fenrir/` builds a private, game-free runtime for the backed-up title
+`deploy/fenrir/` builds a game-free runtime for the backed-up title
 on g913. The game PVC stays read-only; a persistent OverlayFS upper layer
 contains only changes made by the Linux fix and Proton. Publication, immutable
 digest promotion, Argo CD reconciliation, and the real Moonlight playtest are

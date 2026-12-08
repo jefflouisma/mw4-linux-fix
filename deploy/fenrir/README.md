@@ -9,7 +9,8 @@ prefix, settings, and saves.
 The runtime follows the Selkie publication pattern:
 
 1. `mw4-runtime.yml` builds the release and a pinned GE-Proton runtime on
-   GitHub Actions, then publishes a private `source-<commit>` GHCR tag.
+   GitHub Actions, then publishes a public, game-free `source-<commit>` GHCR
+   tag. The image contains no files from the backed-up game.
 2. `scripts/g913/promote-runtime.sh` resolves the immutable manifest digest,
    creates an isolated homelab worktree from `origin/main`, adds or updates
    `barleta/apps/house/fenrir/mw4-app.yaml`, and pushes that one GitOps change.
@@ -21,9 +22,8 @@ OverlayFS view. Weston, Proton, the launcher, patcher, and game run as UID
 1000 with the Fenrir input group. The source PVC is never made writable.
 
 Before first promotion, create `/home/jeff/mw4/home` on g913 as UID/GID 1000.
-The deploy workflow reuses the namespace's existing authenticated
-`selkie-ghcr-pull` secret because it is a registry credential, not a
-title-specific payload.
+The public runtime image needs no registry pull secret and contains no game
+payload.
 
 Run the automated transport/server-render smoke only when the Fenrir slot is free:
 

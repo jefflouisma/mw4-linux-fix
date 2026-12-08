@@ -49,7 +49,7 @@ jobs:
             --tag "ghcr.io/jefflouisma/mw4-runtime:${IMAGE_TAG}" \
             .
 
-      - name: Publish the private runtime image
+      - name: Publish the game-free runtime image
         env:
           IMAGE_TAG: ${{ steps.image.outputs.tag }}
         run: |

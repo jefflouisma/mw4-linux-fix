@@ -57,7 +57,11 @@ fi
 
 [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]] || { printf 'Invalid digest for %s: %s\n' "$tag" "$digest" >&2; exit 1; }
 visibility=$(gh api "/user/packages/container/$package" --jq .visibility)
-[[ $visibility == private ]] || { printf 'Refusing to promote a %s package\n' "$visibility" >&2; exit 1; }
+[[ $visibility == public ]] || {
+  printf 'Refusing to promote a %s package without a registry pull secret\n' "$visibility" >&2
+  exit 1
+}
+printf 'Promoting public game-free runtime package %s\n' "$package"
 
 git -C "$homelab" fetch origin main
 worktree=$(mktemp -d /tmp/mw4-homelab.XXXXXXXX)
