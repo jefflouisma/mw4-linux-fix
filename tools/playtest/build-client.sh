@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# != 1 || $1 != /home/jeff/mw4/playtest/client ]]; then
-    printf 'usage: %s /home/jeff/mw4/playtest/client\n' "$0" >&2
+if [[ $# != 1 || $1 != /home/jeff/mw4/home/playtest/tooling/client ]]; then
+    printf 'usage: %s /home/jeff/mw4/home/playtest/tooling/client\n' "$0" >&2
     exit 2
 fi
 target=$1
-root=/home/jeff/mw4/playtest/build
+root=/home/jeff/mw4/home/playtest/tooling/build
 source_dir=$root/moonlight-common-c
 build_dir=$root/moonlight-build
 ssl_dir=$root/ssl

@@ -43,7 +43,7 @@ done
 
 stamp=$(date -u +%Y%m%dT%H%M%SZ)-$$
 artifacts=$checkout/playtest-artifacts/$stamp
-remote_root=/home/jeff/mw4/playtest
+remote_root=/home/jeff/mw4/home/playtest/tooling
 remote_home=/home/jeff/mw4/home/playtest
 remote_run=$remote_home/runs/$stamp
 container_run=/home/mw4/playtest/runs/$stamp
