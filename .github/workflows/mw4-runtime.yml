@@ -1,0 +1,59 @@
+name: Publish MW4 runtime
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: GHCR tag to publish (defaults to source-<commit>)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Resolve the image tag
+        id: image
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: |
+          IMAGE_TAG="${REQUESTED_TAG:-source-${GITHUB_SHA:0:7}}"
+          [[ "$IMAGE_TAG" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]]
+          printf 'tag=%s\n' "$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Check scripts and playtest units
+        run: |
+          bash -n mw4-launch sp26/mw4-launch deploy/fenrir/entrypoint.sh deploy/fenrir/runtime.sh
+          python3 -m unittest discover -s tools/playtest -p 'test_*.py' -v
+
+      - name: Sign in to the GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
+
+      - name: Build the Fenrir runtime
+        env:
+          IMAGE_TAG: ${{ steps.image.outputs.tag }}
+        run: |
+          docker build \
+            --file deploy/fenrir/Dockerfile \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --tag "ghcr.io/jefflouisma/mw4-runtime:${IMAGE_TAG}" \
+            .
+
+      - name: Publish the private runtime image
+        env:
+          IMAGE_TAG: ${{ steps.image.outputs.tag }}
+        run: |
+          docker push "ghcr.io/jefflouisma/mw4-runtime:${IMAGE_TAG}"
+          printf 'Published `%s` from `%s`.\n' \
+            "ghcr.io/jefflouisma/mw4-runtime:${IMAGE_TAG}" "$GITHUB_SHA" \
+            >> "$GITHUB_STEP_SUMMARY"

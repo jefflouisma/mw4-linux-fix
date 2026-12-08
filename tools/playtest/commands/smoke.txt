@@ -1,0 +1,14 @@
+# buttons hold_ms left_x left_y right_x right_y
+# First-run shader compilation may hold a black frame for several minutes.
+0 240000 0 0 0 0
+1000 250 0 0 0 0
+0 1500 0 0 0 0
+10 250 0 0 0 0
+0 1500 0 0 0 0
+1000 250 0 0 0 0
+0 1500 0 0 0 0
+0 1500 20000 0 0 0
+0 1500 -20000 0 0 0
+0 1500 0 0 16000 0
+0 1500 0 0 -16000 0
+0 10000 0 0 0 0

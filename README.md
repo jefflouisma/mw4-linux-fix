@@ -290,3 +290,11 @@ The repository has the same layout as the game folder. `tools/make-release.sh` r
 the version from `MW4_LAUNCH_VERSION` in `mw4-launch`, checks the DLL hashes and the
 scripts, and writes `dist/mw4-linux-fix-<version>.zip`. Note changes in
 `CHANGELOG.md`.
+
+### Fenrir and Moonlight
+
+`deploy/fenrir/` builds a private, game-free runtime for the backed-up title
+on g913. The game PVC stays read-only; a persistent OverlayFS upper layer
+contains only changes made by the Linux fix and Proton. Publication, immutable
+digest promotion, Argo CD reconciliation, and the real Moonlight playtest are
+documented in [deploy/fenrir/README.md](deploy/fenrir/README.md).

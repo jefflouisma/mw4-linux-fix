@@ -1,0 +1,7 @@
+.git
+.cocoindex_code
+.omo
+__pycache__
+dist
+playtest-artifacts
+*.zip
