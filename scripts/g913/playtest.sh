@@ -189,7 +189,7 @@ capture() {
         printf 'Owned Session ended before %s capture.\n' "$label" >&2
         return 1
     }
-    ssh g913 "~/bin/g913-sudo.sh \"k3s kubectl exec -n house '$pod' -c mw4 -- sh -c 'display=\\\$(cat /home/mw4/.xwayland-display) && python3 /home/mw4/playtest/capture_x11.py \\\"\\\$display\\\" > $container_run/$label.ppm'\""
+    ssh g913 "~/bin/g913-sudo.sh \"k3s kubectl exec -n house '$pod' -c mw4 -- sh -c 'display=\\\$(cat /home/mw4/.xwayland-display) && setpriv --reuid=1000 --regid=1000 --groups=996 -- python3 /home/mw4/playtest/capture_x11.py \\\"\\\$display\\\" > $container_run/$label.ppm'\""
     scp "g913:$remote_run/$label.ppm" "$artifacts/$label.ppm"
 }
 
